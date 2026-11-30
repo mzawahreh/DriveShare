@@ -1,0 +1,21 @@
+digraph UML {
+ graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.55", ranksep="0.75", splines=polyline, fontname="Arial"];
+ node [shape=record, fontname="Arial", fontsize=11, color="#0b7767", penwidth=1.4, style="rounded,filled", fillcolor="#edf7f2"];
+ edge [fontname="Arial", fontsize=9, color="#536d6a"];
+ Handler [label="{Handler (HTTP controller)|+ book()\l+ pay()\l+ create_car()\l+ recover()\l}"];
+ Session [label="{SessionManager «Singleton»|+ sign()\l+ verify()\l}"];
+ Builder [label="{CarListingBuilder «Builder»|+ with_description()\l+ with_seats()\l+ build()\l}"];
+ Car [label="{CarListing|+ model\l+ daily_price_cents\l}"];
+ Mediator [label="{UIMediator «Mediator»|+ car_changed()\l+ booking_changed()\l+ payment_completed()\l}"];
+ Subject [label="{CarWatchSubject «Subject»|+ publish()\l}"];
+ Observer [label="{RenterNotifier «Observer»|+ update()\l}"];
+ Proxy [label="{SecurePaymentProxy «Proxy»|+ pay()\l}"];
+ Gateway [label="{DemoPaymentGateway|+ pay()\l}"];
+ Chain [label="{SecurityQuestionHandler «Chain»|+ verify()\l+ next_handler\l}"];
+ Handler -> Session;Handler -> Builder;Handler -> Mediator;Handler -> Proxy;Handler -> Chain;
+ Builder -> Car [label="creates"];
+ Mediator -> Subject [label="publishes"];
+ Subject -> Observer [label="notifies"];
+ Proxy -> Gateway [label="delegates"];
+ Chain -> Chain [label="next",constraint=false];
+}

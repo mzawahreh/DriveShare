@@ -1,0 +1,15 @@
+Automated tests executed in the development environment, November 24, 2026.
+Command: python -m unittest discover -s tests -v
+
+9 tests passed:
+- test_builder
+- test_hashes
+- test_singleton
+- test_a_demo_accounts_and_listings
+- test_b_booking_overlap_owner_approval_and_payment
+- test_c_watch_price_trigger
+- test_d_messages
+- test_e_recover_chain
+- test_f_csrf_and_unauthorized_payment
+
+Total: 9 tests, 0 failures, 0 errors.

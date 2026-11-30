@@ -1,0 +1,18 @@
+digraph ERD {
+ graph [rankdir=LR, bgcolor="white", pad="0.4", nodesep="0.5", ranksep="1.0", splines=polyline];
+ node [shape=record,style="rounded,filled",fillcolor="#edf7f2",color="#0b7767",fontname="Arial",fontsize=11];
+ edge [color="#5c7b76",fontname="Arial",fontsize=10];
+ users [label="{users|PK id\lemail (unique)\lpassword_hash\lquestion1..3\lanswer1..3_hash\lbalance_cents\l}"];
+ cars [label="{cars|PK id\lFK owner_id\lmodel, year, mileage\llocation, daily_price_cents\lactive\l}"];
+ bookings [label="{bookings|PK id\lFK car_id\lFK renter_id\lFK owner_id\lstart_at, end_at\lstatus, total_cents\l}"];
+ watches [label="{watches|PK id\lFK car_id\lFK user_id\lstart_at, end_at\lmax_daily_price, last_match\l}"];
+ notifications [label="{notifications|PK id\lFK user_id\lbody, is_read\l}"];
+ messages [label="{messages|PK id\lFK sender_id\lFK recipient_id\lbody, created_at\l}"];
+ users -> cars [label="owns 1:N"];
+ cars -> bookings [label="has 1:N"];
+ users -> bookings [label="rents/owns"];
+ users -> watches [label="subscribes"];
+ cars -> watches [label="watched"];
+ users -> notifications [label="receives"];
+ users -> messages [label="sends/receives"];
+}
